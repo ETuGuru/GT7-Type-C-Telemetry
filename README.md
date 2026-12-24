@@ -2,7 +2,7 @@
 
 An experimental field map of the **368-byte Type C telemetry packet** from Gran Turismo 7. The map covers all 108 scalar entries at offsets `0x000–0x16F`, including fields whose meaning is still unknown. Offsets refer to a decrypted packet. The Type C extension starts at `0x158`. Earlier offsets are included so readers can interpret a complete capture.
 
-**Field register 3.27, 5 December 2026.** The local dataset contains 492,411 packets from 64 recordings and 11 identified car models. E.T.uGuru designed the tests, drove the cars, changed the setups and recorded the telemetry. AI assisted with the numerical analysis, comparison of hypotheses and writing.
+**Field register 3.28, 24 December 2026.** The earlier local dataset contained 492,411 packets from 64 recordings and 11 identified car models. E.T.uGuru designed the tests, drove the cars, changed the setups and recorded the telemetry. AI assisted with the numerical analysis, comparison of hypotheses and writing.
 
 [Download Excel workbook](https://github.com/ETuGuru/GT7-Guru-Assistant-3.0/raw/refs/heads/main/GT7-Type-C-Telemetry.xlsx)
 
@@ -13,7 +13,26 @@ An experimental field map of the **368-byte Type C telemetry packet** from Gran 
 | [codes.csv](codes.csv) | A guide to gear codes, surfaces, wheels, transmission states, controls and special values. |
 | [categories.csv](categories.csv) | Seven ASCII vehicle category codes, with examples and local packet counts. The fourth byte is the NUL terminator for the documented codes. |
 
-**Verified** (96 fields) means the evidence supports the stated meaning under the conditions described in that row. **Uncertain** (3) means an essential part of the interpretation remains open. **Unassigned** (9) means the function is unknown. The field map reports confidence in the unit separately. References such as E39 identify project experiments. Wheel labels are relative to the driver: FL = front left, FR = front right, RL = rear left and RR = rear right.
+**Verified** (97 fields) means the evidence supports the stated meaning under the conditions described in that row. **Uncertain** (2) means an essential part of the interpretation remains open. **Unassigned** (9) means the function is unknown. The field map reports confidence in the unit separately. References such as E39 identify project experiments. Wheel labels are relative to the driver: FL = front left, FR = front right, RL = rear left and RR = rear right.
+
+## E45 · Checks on 160 training recordings
+
+This separate series covers 3,402,371 Type C packets from eight car models. The final 32 recordings account for 822,256 of those packets.
+
+| Field | Observation | Interpretation |
+| --- | --- | --- |
+| `0x13E` | Zero in every packet. Earlier tests and reference captures include codes 0, 2 and 9. | Associated with the profile at `0x140–0x14F`. The motor count hypothesis remains unproven. |
+| `0x13F` | Zero in every packet. In earlier tests the value could remain 1 while `0x150` was zero. | Possible auxiliary system attribute. The code alone cannot distinguish electrical and pneumatic systems. |
+| `0x093` and eight fields across `0x0D4–0x0F3` | Zero in every packet. | All nine functions remain unassigned. |
+| `0x038`, `0x04C` | Maximum absolute discrepancies below 0.000025 m and 0.00491 m/s respectively. | Signed distance to the road plane and magnitude of local longitudinal speed. |
+| `0x0F4`, `0x0F8`, `0x0FC` | All three identities held across the series. | The first two values sum to one. The second matches bit 3 of `0x08E`. The third equals engine RPM times the second. |
+| `0x160`, `0x168` | Seven recordings for per-car calibration and 149 for evaluation. Four Alpine recordings held aside. Maximum residual below 0.00000026 m across 3,136,658 evaluation points. | The left-front angle and longitudinal geometric reference follow the relationship described below. |
+
+### 0x154 · Normalized driving torque
+
+At steady full throttle, the normalized torque curve fit the signal better than normalized power in **78 of 78 eligible recordings**. Pooled root mean square error over 243,528 samples was 2.11 versus 7.26 percentage points, without fitted rescaling. The four digitized ECU curves covered the 911 RSR (20 recordings), Mégane Gr.4 (13), GT-R Gr.4 (28) and Giulia GTAm T3 (17). The last two cars had different nominal peaks in the screenshots and historical records. The 50 stock Giulia recordings and final 32 recordings were excluded from the ECU comparison.
+
+The verified interpretation applies to this operating range and these configurations. Multiplying the signal by the actual setup’s peak torque gives an **estimate in Nm**. Preserve negative values and values above one. The exact point in the driveline and the scaling at partial throttle, on overrun, in transients and on other powertrains remain unresolved.
 
 ## Three findings to reproduce
 
