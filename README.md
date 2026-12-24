@@ -1,10 +1,28 @@
-# Gran Turismo 7 · Type C telemetry
+# Gran Turismo 7 – Type C Telemetry Research
+
+*368-byte UDP Packet Reverse Engineering, Field Mapping and Experimental Validation*
+
+Independent research by **GT7 Guru Assistant**, led by E.T.uGuru. This public repository documents the telemetry protocol and reproducible evidence; it is not the GT7 Guru Assistant application.
+
+**Current scope (E45):** 160 training recordings, 3,402,371 packets and 108 catalogued fields: 97 verified within their documented conditions, 2 uncertain and 9 unassigned.
+
+## Help us validate the protocol
+
+Independent experiments and counterexamples from GT7 players, telemetry developers and researchers are welcome. You can start with one car and a short, controlled Type C capture; the full private dataset is not needed.
+
+- [0x13E — powertrain profile across vehicle types](https://github.com/ETuGuru/GT7-Type-C-Telemetry/issues/1)
+- [0x13F — auxiliary powertrain system attribute](https://github.com/ETuGuru/GT7-Type-C-Telemetry/issues/2)
+- [0x154 — normalized driving torque at partial throttle and on overrun](https://github.com/ETuGuru/GT7-Type-C-Telemetry/issues/3)
+
+Read the [contribution guide](CONTRIBUTING.md) for test design, required metadata and responsible sharing. To reproduce an existing result without recording a new session, see the public 0x168 experiment below.
+
+## Field register and evidence
 
 An experimental field map of the **368-byte Type C telemetry packet** from Gran Turismo 7. The map covers all 108 scalar entries at offsets `0x000–0x16F`, including fields whose meaning is still unknown. Offsets refer to a decrypted packet. The Type C extension starts at `0x158`. Earlier offsets are included so readers can interpret a complete capture.
 
 **Field register 3.28, 24 December 2026.** The earlier local dataset contained 492,411 packets from 64 recordings and 11 identified car models. E.T.uGuru designed the tests, drove the cars, changed the setups and recorded the telemetry. AI assisted with the numerical analysis, comparison of hypotheses and writing.
 
-[Download Excel workbook](https://github.com/ETuGuru/GT7-Guru-Assistant-3.0/raw/refs/heads/main/GT7-Type-C-Telemetry.xlsx)
+[Download the v3.28 Excel field register](https://github.com/ETuGuru/GT7-Type-C-Telemetry/raw/refs/heads/main/GT7-Type-C-Telemetry.xlsx)
 
 | File | Contents |
 | --- | --- |
