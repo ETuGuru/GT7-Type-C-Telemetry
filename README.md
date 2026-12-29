@@ -6,9 +6,21 @@ Independent research by **GT7 Guru Assistant**, led by E.T.uGuru. This public re
 
 **Register v3.28 (E45)** covers 160 training recordings and 3,402,371 packets. Of 108 fields, 97 are verified within their documented conditions, 2 are uncertain and 9 are unassigned.
 
-**29 December 2026 · [0x154 before and after the GT7 1.73 release date](0x154.md)**
+## 29 December 2026 · Results from 360 recordings
 
-At selected `0→1` transitions of flag bit 3, `0x154` repeated the preceding 32-bit value in **0 of 793** events through 5 December and **23,790 of 23,790** from 10 December. The extended archive covers 360 recordings and overlaps E45. Capture dates alone cannot identify the cause of the change.
+**[UDP reception and lap timing](udp-timing.md)**
+
+The median received rate was **59.942141 Hz** across 108 automated recordings and **59.942122 Hz** across all 302 eligible recordings. The lap timer advanced by exactly 30 seconds in each of 3,023 selected blocks of 1,800 packet intervals. The receiver timestamps cannot establish the exact console send rate or physics update frequency.
+
+**[Powertrain signals at `0x13E`, `0x13F` and `0x150`](powertrain-signals.md)**
+
+The two codes stayed fixed per car ID. With `0x13F = 1`, the signed signal at `0x150` was zero in **25,415 of 81,621** packets. All four models with this code showed both signs. The Škoda VGT had `0x13F = 0` and a varying four-wheel signal. The exact meanings of both codes remain open.
+
+**[0x154 before and after the GT7 1.73 release date](0x154.md)**
+
+At selected `0→1` transitions of flag bit 3, `0x154` repeated the preceding 32-bit value in **0 of 793** events through 5 December and **23,790 of 23,790** from 10 December. Capture dates alone cannot identify the cause of the change.
+
+The extended archive includes the 160 recordings used for the register. [Recheck UDP and powertrain counts](test_udp_profiles.py) or [analyse your own decoded captures](check_udp_profiles.py).
 
 ## Help us validate the protocol
 
