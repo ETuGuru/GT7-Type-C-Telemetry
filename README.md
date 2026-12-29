@@ -4,7 +4,11 @@
 
 Independent research by **GT7 Guru Assistant**, led by E.T.uGuru. This public repository documents the telemetry protocol and reproducible evidence; it is not the GT7 Guru Assistant application.
 
-**Current scope (E45):** 160 training recordings, 3,402,371 packets and 108 catalogued fields: 97 verified within their documented conditions, 2 uncertain and 9 unassigned.
+**Register v3.28 (E45)** covers 160 training recordings and 3,402,371 packets. Of 108 fields, 97 are verified within their documented conditions, 2 are uncertain and 9 are unassigned.
+
+**29 December 2026 · [0x154 before and after the GT7 1.73 release date](0x154.md)**
+
+At selected `0→1` transitions of flag bit 3, `0x154` repeated the preceding 32-bit value in **0 of 793** events through 5 December and **23,790 of 23,790** from 10 December. The extended archive covers 360 recordings and overlaps E45. Capture dates alone cannot identify the cause of the change.
 
 ## Help us validate the protocol
 
@@ -51,6 +55,14 @@ This separate series covers 3,402,371 Type C packets from eight car models. The 
 At steady full throttle, the normalized torque curve fit the signal better than normalized power in **78 of 78 eligible recordings**. Pooled root mean square error over 243,528 samples was 2.11 versus 7.26 percentage points, without fitted rescaling. The four digitized ECU curves covered the 911 RSR (20 recordings), Mégane Gr.4 (13), GT-R Gr.4 (28) and Giulia GTAm T3 (17). The last two cars had different nominal peaks in the screenshots and historical records. The 50 stock Giulia recordings and final 32 recordings were excluded from the ECU comparison.
 
 The verified interpretation applies to this operating range and these configurations. Multiplying the signal by the actual setup’s peak torque gives an **estimate in Nm**. Preserve negative values and values above one. The exact point in the driveline and the scaling at partial throttle, on overrun, in transients and on other powertrains remain unresolved.
+
+### 0x154 · Timing around the 1.73 release
+
+The [timing study](0x154.md) compares both directions of the state change, checks the Giulia GTAm and 911 RSR in both periods, and reports a historical two-sample predictor that failed on the later recordings. The transition counts describe the exported signal. The internal order of the torque calculation remains open.
+
+Keep capture periods separate when analysing shifts. Preserve the original packet alignment. The result gives no basis for shifting the entire channel by one sample or changing the model time base.
+
+[Counts by car](0x154-by-car.csv) · [Local replication script](check_0x154.py) · [Synthetic tests](test_0x154.py) · [Report a counterexample](https://github.com/ETuGuru/GT7-Type-C-Telemetry/issues/3)
 
 ## Three findings to reproduce
 
