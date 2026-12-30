@@ -2,6 +2,8 @@
 
 **29 December 2026** · [Counts by car and driving phase](powertrain-counts.csv) · [Replication script](check_udp_profiles.py) · [Field register v3.28](fields.csv)
 
+> **Scope update, 30 December 2026.** This page preserves the original 23-ID sample. The [subsequent 20-car study](powertrain-20.md) adds direct observations of code 4, the Chaparral 2X and simultaneous channel activity. The [cornering analysis](cornering.md) covers the GR010 and R18 positive branch. Counts below refer only to the earlier archive.
+
 **Observed across 23 car IDs.** Each car ID kept one pair of codes at `0x13E` and `0x13F`. A value of 1 at `0x13F` persisted during positive, negative and zero readings of `0x150`. It cannot serve as an on/off indicator of current activity. The exact meanings of both bytes remain unresolved.
 
 ## What the archive establishes

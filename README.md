@@ -4,7 +4,26 @@
 
 Independent research by **GT7 Guru Assistant**, led by E.T.uGuru. This public repository documents the telemetry protocol and reproducible evidence; it is not the GT7 Guru Assistant application.
 
-**Register v3.28 (E45)** covers 160 training recordings and 3,402,371 packets. Of 108 fields, 97 are verified within their documented conditions, 2 are uncertain and 9 are unassigned.
+**[Field register v3.28](fields.csv)** retains the E45 baseline of 160 training recordings and 3,402,371 packets. Of 108 fields, 97 are verified within their documented conditions, 2 are uncertain and 9 are unassigned. [Download the Excel register](https://github.com/ETuGuru/GT7-Type-C-Telemetry/raw/refs/heads/main/GT7-Type-C-Telemetry.xlsx).
+
+## 30 December 2026 · Powertrain and driveline evidence
+
+| Study | Main result | Public data |
+| --- | --- | --- |
+| [20 cars and 264 setup runs](powertrain-20.md) | 13 of 20 cars activated at least one of the five channels from `0x140` through `0x150`. All 264 setup runs had profile 0/0 and varying `0x154`. | [Cars](evidence/cars.csv) · [Setup runs](evidence/setup-runs.csv) |
+| [Code 4 and signed zero](powertrain-20.md#code-4-and-the-sign-of-zero) | Both front zero signs followed a same-packet pedal rule in 9,864/9,891 Jaguar and Mission X samples. On three 9/0 cars, 490/490 selected axle ratios matched wheel speeds one packet earlier. | [Signs](evidence/zero-signs.csv) · [Wheel ratios](evidence/wheel-ratios.csv) |
+| [Why `0x150` reaches zero in turns](cornering.md) | A speed and heading-rate model accounted for 65/65 zeros in 16,799 selected GR010 and R18 samples, including the 24 full-throttle cases. All zeros came from two historical recordings. | [Run totals](evidence/corner-runs.csv) · [Full-throttle episodes](evidence/corner-full-episodes.csv) |
+| [`0x154` during shifts and braking](driveline.md) | Accounting for boost on the 4C and motion on both cars located 2,016/2,060 first sign crossings exactly and 2,059 within one packet. The energy balance remains open. | [Shifts](evidence/shift-response.csv) · [Crossings](evidence/crossings.csv) |
+| [When both throttle bytes read zero](throttle-zero.md) | The 4C reported zero at 81/81 stable positive R2 codes 1–3. Controller logs explain much of the second response level. The 911 RSR had no synchronized input log. | [R2 codes](evidence/trigger.csv) · [Lift-off](evidence/coast.csv) |
+
+**Register decision.** This evidence revision updates 12 field rows, 15 code entries and the notes on bits 3, 10 and 11. No new status bit was identified. The [16 flags](flags.csv) remain subdivisions of one word. Both profile bytes remain uncertain. The verified torque interpretation of `0x154` remains limited to the four [steady full-throttle configurations](#0x154--normalized-driving-torque). The transient equation, its coefficients and the physical location of the signal remain research questions.
+
+**Reproduce the public checks.** See the [data and methods index](evidence/README.md) for selections, limitations and the decoded CSV format. Some studies reuse recordings. Their totals cannot be added to count independent trials.
+
+```sh
+python check_research.py
+python -m unittest discover -v
+```
 
 ## 29 December 2026 · Results from 360 recordings
 
@@ -36,7 +55,7 @@ Read the [contribution guide](CONTRIBUTING.md) for test design, required metadat
 
 An experimental field map of the **368-byte Type C telemetry packet** from Gran Turismo 7. The map covers all 108 scalar entries at offsets `0x000–0x16F`, including fields whose meaning is still unknown. Offsets refer to a decrypted packet. The Type C extension starts at `0x158`. Earlier offsets are included so readers can interpret a complete capture.
 
-**Field register 3.28, 24 December 2026.** The earlier local dataset contained 492,411 packets from 64 recordings and 11 identified car models. E.T.uGuru designed the tests, drove the cars, changed the setups and recorded the telemetry. AI assisted with the numerical analysis, comparison of hypotheses and writing.
+**Field register 3.28, 24 December 2026. Evidence revised 30 December 2026.** The earlier local dataset contained 492,411 packets from 64 recordings and 11 identified car models. E.T.uGuru designed the tests, drove the cars, changed the setups and recorded the telemetry. The later studies also include automated runs, identified in each comparison. AI assisted with the numerical analysis, comparison of hypotheses and writing.
 
 [Download the v3.28 Excel field register](https://github.com/ETuGuru/GT7-Type-C-Telemetry/raw/refs/heads/main/GT7-Type-C-Telemetry.xlsx)
 
@@ -55,7 +74,7 @@ This separate series covers 3,402,371 Type C packets from eight car models. The 
 
 | Field | Observation | Interpretation |
 | --- | --- | --- |
-| `0x13E` | Zero in every packet. Earlier tests and reference captures include codes 0, 2 and 9. | Associated with the profile at `0x140–0x14F`. The motor count hypothesis remains unproven. |
+| `0x13E` | Zero in every E45 packet. The [later 20-car test](powertrain-20.md) directly observed 0, 2, 4 and 9. | Associated with the profile at `0x140–0x14F`. The individual bits and hardware meaning remain open. |
 | `0x13F` | Zero in every packet. In earlier tests the value could remain 1 while `0x150` was zero. | Possible auxiliary system attribute. The code alone cannot distinguish electrical and pneumatic systems. |
 | `0x093` and eight fields across `0x0D4–0x0F3` | Zero in every packet. | All nine functions remain unassigned. |
 | `0x038`, `0x04C` | Maximum absolute discrepancies below 0.000025 m and 0.00491 m/s respectively. | Signed distance to the road plane and magnitude of local longitudinal speed. |

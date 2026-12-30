@@ -38,4 +38,10 @@ Open an issue or pull request identifying the exact offset and current register 
 
 Register v3.28 classifies 97 of 108 entries as verified under the conditions recorded, two as uncertain, and nine as unassigned. The 0x154 torque interpretation is verified at stabilized full throttle in the four E45 reference configurations; partial throttle, overrun and exact driveline location remain research questions. Circuit air temperature, track temperature and wind are not established direct channels. Report observed weather separately rather than assuming an unidentified field has that meaning.
 
+## Reproducing the 30 December studies
+
+Start with the [public checks and selection rules](evidence/README.md). For signed zeros, include the original 32-bit words. For the GR010 and R18 turn model, retain at least two preceding packets and report speed, heading rate, surfaces and the current pedals. For throttle tests, distinguish a synchronized command log from an indicated zero. Specify whether the analog trigger and digital button can vary independently.
+
+Keep the original thresholds fixed for an independent replication. Label any refit and report the original result alongside it. The [driveline model](driveline.md) is a research comparison. Its coefficients, physical location and absolute energy split remain open.
+
 Independent replication and constructive disagreement are welcome.
