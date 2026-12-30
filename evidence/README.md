@@ -1,6 +1,6 @@
 # Public evidence and replication guide
 
-**30 December 2026** · [Research overview](../README.md) · [Register](../fields.csv) · [Flag word](../flags.csv) · [Code definitions](../codes.csv)
+**30 December 2026** · [Research overview](../README.md) · [Register](../register/fields.csv) · [Flag word](../register/flags.csv) · [Code definitions](../register/codes.csv)
 
 All files use UTF-8, comma separators and a decimal point. Empty cells indicate unavailable or inapplicable measurements. Zero is observed. Packet counts measure coverage. Treat the recording, vehicle and test design as the units of replication. The studies reuse data and apply different filters.
 
@@ -23,25 +23,36 @@ All files use UTF-8, comma separators and a decimal point. Empty cells indicate 
 
 Q denotes the four wheel channels, Y is `0x150` and S is `0x154`. MAE means mean absolute error and RMSE means root mean square error. A negative percentage change in error indicates improvement. In the shift table, gain is a reduction in error relative to a baseline. Units are explicit in the column names. A blank comparison threshold means that no zero occurred in that run.
 
+## Reference datasets
+
+| Data | One row represents | What can be checked |
+| --- | --- | --- |
+| [rsr-0x168.csv](rsr-0x168.csv) | A steering and geometry sample from one of two runs | [Fit and validation on the 911 RSR](../research/reference-checks.md#0x168--left-front-steering-angle-and-wheelbase-reference) |
+| [udp-rates.csv](udp-rates.csv) | A recording in the 360-file archive | [Eligibility, arrival rates and lap timer](../research/udp-timing.md) |
+| [powertrain-counts.csv](powertrain-counts.csv) | A period, packet size, car, profile and phase | [Earlier profile and activity counts](../research/powertrain-signals.md) |
+| [0x154-by-car.csv](0x154-by-car.csv) | A car and recording period | [Repeat counts at transmission state changes](../research/0x154.md) |
+
+These four files also remain at their original download addresses. For the meaning of experiment labels and symbols, see the [glossary](../docs/glossary.md).
+
 ## Run locally
 
 From the repository root, using Python 3.10 or later, the following commands use only the standard library.
 
 ```sh
-python check_research.py
-python -m unittest discover -v
+python scripts/check_research.py
+python -m unittest discover -s tests -t . -v
 ```
 
-The first command checks 77 examples including 65 zeros and 24 at full throttle. The tests also check register integrity, aggregate totals, wheel ratios, sign transitions, detection counts and input handling. The separate [steering fit](../check_0x168.py) requires NumPy.
+The first command checks 77 examples including 65 zeros and 24 at full throttle. The tests also check register integrity, aggregate totals, wheel ratios, sign transitions, detection counts and input handling. The separate [steering fit](../scripts/check_0x168.py) requires NumPy.
 
-**Scope of reproduction.** The tables allow independent checks of the stated counts, comparisons and selected formula outputs. They do not include private recordings, command logs or fitted vehicle maps. The aggregate tests cannot independently refit the driveline models or reproduce the complete acquisition. See the [powertrain](../powertrain-20.md), [cornering](../cornering.md), [driveline](../driveline.md) and [input](../throttle-zero.md) notes for conditions and counterexamples.
+**Scope of reproduction.** The tables allow independent checks of the stated counts, comparisons and selected formula outputs. They do not include private recordings, command logs or fitted vehicle maps. The aggregate tests cannot independently refit the driveline models or reproduce the complete acquisition. See the [powertrain](../research/powertrain-20.md), [cornering](../research/cornering.md), [driveline](../research/driveline.md) and [input](../research/throttle-zero.md) notes for conditions and counterexamples.
 
 ## Check another decoded recording
 
-Use one local CSV per session in the [same input format as the timing script](../udp-timing.md#reproduce-the-result). Columns `rx_s` and `payload_hex` contain a monotonic receive time in seconds and a decoded 368-byte Type C packet in hexadecimal. Keep arrival order. Trim to the intended driving window if comparing with the short tests. A decimal float export alone can lose signed zeros.
+Use one local CSV per session in the [same input format as the timing script](../research/udp-timing.md#reproduce-the-result). Columns `rx_s` and `payload_hex` contain a monotonic receive time in seconds and a decoded 368-byte Type C packet in hexadecimal. Keep arrival order. Trim to the intended driving window if comparing with the short tests. A decimal float export alone can lose signed zeros.
 
 ```sh
-python check_research.py session.csv
+python scripts/check_research.py session.csv
 ```
 
 The script reports aggregate JSON by recording, positive car ID and code pair. It rejects malformed packets and non-finite signal values. Presence covers every supplied packet with a positive car ID. For code 4, `both_right` requires the exact two predicted zero words. The turn test applies only to IDs 3499 and 3334. It resets history at gaps, duplicate or reversed IDs, vehicle or profile changes, non-increasing receive times and intervals over 250 ms. It needs three actual consecutive packets to read surfaces two steps back.
