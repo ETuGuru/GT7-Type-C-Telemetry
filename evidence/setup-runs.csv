@@ -1,0 +1,15 @@
+car_id,model,runs,packets,reread_runs,reread_packets,summary_runs,code_13e,code_13f,any_active_packets,reread_negative_zeros,summary_negative_zeros,varying_s_runs
+203,Honda Integra Type R (DC2) '98,25,709247,25,709247,0,0,0,0,0,,25
+2074,BMW M4 Coupé '14,10,273179,10,273179,0,0,0,0,0,,10
+2136,Alfa Romeo 4C Launch Edition '14,12,343174,12,343174,0,0,0,0,0,,12
+2141,Volkswagen Golf VII GTI '14,10,293257,10,293257,0,0,0,0,0,,10
+2153,Subaru WRX STI Type S '14,10,283258,10,283258,0,0,0,0,0,,10
+2161,Nissan GT-R Gr.4,28,531777,19,367184,9,0,0,0,0,,28
+3260,Renault Sport Mégane Gr.4,13,266402,4,66076,9,0,0,0,0,,13
+3311,Porsche 911 RSR (991) '17,20,434343,20,434343,0,0,0,0,0,,20
+3337,Alpine A110 Première Édition '17,4,105253,0,0,4,0,0,0,,,4
+3359,Porsche 911 GT3 (997) '09,11,302266,11,302266,0,0,0,0,0,,11
+3411,Alfa Romeo Giulia GTAm '20,67,1347593,67,1347593,0,0,0,0,0,,67
+3427,Mazda RX-8 Spirit R '12,4,124138,0,0,4,0,0,0,,,4
+3451,"Toyota GR Yaris 1st Edition RZ ""High performance"" '20",25,703732,25,703732,0,0,0,0,0,,25
+3481,Toyota GR86 RZ '21,25,661674,25,661674,0,0,0,0,0,,25

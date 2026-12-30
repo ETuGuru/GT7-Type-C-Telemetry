@@ -1,0 +1,13 @@
+car_id,model,files,with_reference,raw_packets,pure,low_lateral,both_checks,eligible_in_runs,runs_12,long_30
+203,Honda Integra Type R (DC2) '98,25,25,709247,4099,531,423,416,30,0
+2074,BMW M4 '14,10,10,273179,54,0,0,0,0,0
+2136,Alfa Romeo 4C Launch Edition '14,13,13,366510,399,0,0,0,0,0
+2141,Volkswagen Golf VII GTI '14,10,10,293257,22,0,0,0,0,0
+2153,Subaru WRX STI Type S '14,10,10,283258,31,0,0,0,0,0
+2161,Nissan GT-R Gr.4,19,19,367184,2727,3,0,0,0,0
+3260,Renault Sport Mégane Gr.4,4,4,66076,577,0,0,0,0,0
+3311,Porsche 911 RSR (991) '17,29,25,517404,3619,15,0,0,0,0
+3359,Porsche 911 GT3 (997) '09,11,11,302266,23,0,0,0,0,0
+3411,Alfa Romeo Giulia GTAm '20,73,72,1383588,6563,217,164,65,4,0
+3451,"Toyota GR Yaris 1st Edition RZ ""High performance"" '20",25,25,703732,230,0,0,0,0,0
+3481,Toyota GR86 RZ '21,25,25,661674,4480,62,21,0,0,0

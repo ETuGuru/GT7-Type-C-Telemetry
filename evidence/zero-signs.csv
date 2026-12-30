@@ -1,0 +1,4 @@
+car_id,packets,fl_minus,fr_minus,split,both_wrong,both_right,y_sign_errors,full,both_plus_full,brake,both_minus_brake,coast,both_minus_coast
+3396,3297,1550,1545,9,0,3288,0,664,664,436,436,83,83
+3417,3297,1644,1641,17,0,3280,0,207,207,402,402,80,80
+3560,3297,1577,1577,0,1,3296,1576,477,477,374,374,85,85

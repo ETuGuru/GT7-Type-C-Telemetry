@@ -1,0 +1,19 @@
+model,direction,files,windows,observed,exact,within_one,early,late,missed,spurious,multiple_observed
+threshold,both,32,2066,2060,1008,1973,915,137,0,6,14
+map,both,32,2066,2060,1775,2051,88,196,1,6,14
+free,both,32,2066,2060,2020,2059,21,18,1,0,14
+refit symmetric,both,32,2066,2060,2018,2059,22,19,1,0,14
+split by production sign,both,32,2066,2060,2016,2059,24,19,1,0,14
+full-load symmetric,both,32,2066,2060,2016,2059,21,22,1,0,14
+threshold,opening,32,947,947,581,882,251,115,0,0,10
+map,opening,32,947,947,835,942,54,57,1,0,10
+free,opening,32,947,947,922,946,15,9,1,0,10
+refit symmetric,opening,32,947,947,921,946,15,10,1,0,10
+split by production sign,opening,32,947,947,918,946,19,9,1,0,10
+full-load symmetric,opening,32,947,947,918,946,15,13,1,0,10
+threshold,closing,32,1119,1113,427,1091,664,22,0,6,4
+map,closing,32,1119,1113,940,1109,34,139,0,6,4
+free,closing,32,1119,1113,1098,1113,6,9,0,0,4
+refit symmetric,closing,32,1119,1113,1097,1113,7,9,0,0,4
+split by production sign,closing,32,1119,1113,1098,1113,5,10,0,0,4
+full-load symmetric,closing,32,1119,1113,1098,1113,6,9,0,0,4
